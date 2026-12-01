@@ -50,8 +50,8 @@ package body Peer_Grading is
    --   Constraint_Error if Submissions is empty
    function Calculate_Median_Grade (Submissions : Submission_Array) return Float is
       -- Create a copy to sort (preserve original order)
-      Sorted : Submission_Array := Submissions;
-      N : Integer := Sorted'Length;
+      N : constant Integer := Submissions'Length;
+      Sorted : Submission_Array (1 .. N) := Submissions;
    begin
       -- Bubble sort implementation for sorting grades in ascending order
       for I in 1 .. N - 1 loop
