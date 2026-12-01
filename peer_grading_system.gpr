@@ -3,10 +3,12 @@ project Peer_Grading_System is
 
    -- Define source directories (root directory only)
    for Source_Dirs use (".");
+   for Object_Dir use "obj";
+   for Main use ("check_peer_grading.adb");
 
    -- Compiler and linker options can be added here if needed
    package Compiler is
-      for Default_Switches ("Ada") use ("-g", "-O2");
+      for Default_Switches ("Ada") use ("-g", "-O2", "-gnat2022", "-gnatwa", "-gnata");
    end Compiler;
 
    package Linker is
